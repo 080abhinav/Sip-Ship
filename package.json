@@ -1,0 +1,80 @@
+{
+  "name": "sip-and-ship",
+  "displayName": "Sip & Ship 💧",
+  "description": "A cute, simple water reminder notification extension for developers with streak tracking.",
+  "version": "1.0.0",
+  "publisher": "sip-and-ship",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sipAndShip.drinkNow",
+        "title": "Sip & Ship: Drink Water Now (Test Reminder)",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "sipAndShip.toggleTimer",
+        "title": "Sip & Ship: Pause / Resume Reminders",
+        "icon": "$(history)"
+      },
+      {
+        "command": "sipAndShip.changeInterval",
+        "title": "Sip & Ship: Change Reminder Interval",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "sipAndShip.showStats",
+        "title": "Sip & Ship: View Hydration Stats & Streaks",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "sipAndShip.resetDailyCount",
+        "title": "Sip & Ship: Reset Today's Water Count",
+        "icon": "$(refresh)"
+      }
+    ],
+    "configuration": {
+      "title": "Sip & Ship",
+      "properties": {
+        "sipAndShip.intervalMinutes": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 240,
+          "description": "Interval between hydration reminder notifications in minutes."
+        },
+        "sipAndShip.soundEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a subtle bubble chime when reminder notification appears."
+        },
+        "sipAndShip.dailyGoal": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Your daily hydration goal in glasses of water."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.3"
+  }
+}
