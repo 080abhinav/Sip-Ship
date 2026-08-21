@@ -52,7 +52,7 @@ export function activate(context: vscode.ExtensionContext) {
 
     const tooltip = new vscode.MarkdownString(
       `${titleHeader}\n\n` +
-      `![Water Buddy](${currentGifUri}|width=130)\n\n` +
+      `![Sip & Ship](${currentGifUri}|width=130)\n\n` +
       `---\n\n` +
       `- ⏱️ **Next Reminder**: ${isPaused ? 'Paused' : `in ${remainingMins} min`}\n` +
       `- 🥛 **Today's Sips**: **${stats.todayCount} glasses**\n` +
@@ -166,8 +166,8 @@ export function activate(context: vscode.ExtensionContext) {
         action: 'logDrink',
       },
       {
-        label: '$(beaker) Trigger Reminder Now (Test)',
-        description: 'Test the reminder chime & GIF sequence',
+        label: '$(beaker) Take a Sip Now',
+        description: 'Trigger a hydration reminder immediately',
         action: 'drinkNow',
       },
       {

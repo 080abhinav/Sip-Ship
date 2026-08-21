@@ -23,7 +23,7 @@
 
 Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type:
 
-- `Sip & Ship: Drink Water Now (Test Reminder)` — Instantly triggers the reminder overlay.
+- `Sip & Ship: Take a Sip Now` — Instantly triggers a hydration reminder.
 - `Sip & Ship: Pause / Resume Reminders` — Temporarily pauses or resumes countdown.
 - `Sip & Ship: Change Reminder Interval` — Quickly switch between 15m, 30m, 45m, 60m, or custom duration.
 - `Sip & Ship: View Hydration Stats & Streaks` — Displays today's glasses, percentage of goal, and streak.

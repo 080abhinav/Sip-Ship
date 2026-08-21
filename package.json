@@ -18,7 +18,7 @@
     "commands": [
       {
         "command": "sipAndShip.drinkNow",
-        "title": "Sip & Ship: Drink Water Now (Test Reminder)",
+        "title": "Sip & Ship: Take a Sip Now",
         "icon": "$(beaker)"
       },
       {
