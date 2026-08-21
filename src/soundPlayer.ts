@@ -18,13 +18,17 @@ export class SoundPlayer {
     try {
       if (platform === 'win32') {
         const escapedPath = soundFilePath.replace(/'/g, "''");
-        // Use non-blocking async Play()
-        const command = `powershell -c "(New-Object Media.SoundPlayer '${escapedPath}').Play()"`;
-        cp.exec(command, { windowsHide: true });
+        // Use PlaySync with -NoProfile -NonInteractive so powershell stays alive until audio finishes
+        const command = `powershell -NoProfile -NonInteractive -Command "(New-Object Media.SoundPlayer '${escapedPath}').PlaySync()"`;
+        cp.exec(command, { windowsHide: true }, (err, _stdout, stderr) => {
+          if (err) {
+            console.error('SoundPlayer error:', err, stderr);
+          }
+        });
       } else if (platform === 'darwin') {
-        cp.exec(`afplay "${soundFilePath}" &`);
+        cp.exec(`afplay "${soundFilePath}"`);
       } else {
-        cp.exec(`(aplay "${soundFilePath}" || paplay "${soundFilePath}") &`);
+        cp.exec(`aplay "${soundFilePath}" || paplay "${soundFilePath}"`);
       }
     } catch (err) {
       console.error('Error playing sound:', err);

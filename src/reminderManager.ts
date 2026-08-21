@@ -1,5 +1,4 @@
 import * as vscode from 'vscode';
-import * as path from 'path';
 import { StorageManager } from './storageManager';
 import { SoundPlayer } from './soundPlayer';
 import { EditorDecorationManager } from './editorDecorationManager';
@@ -116,66 +115,55 @@ export class ReminderManager {
     // 1. Play bubble chime sound instantly
     SoundPlayer.playBubbleSound(this.context.extensionPath);
 
-    // 2. Set state to 'reminder' (switches status bar GIF to splash.gif)
+    // 2. Set state to 'reminder' (status bar shows splash.gif and 'TIME TO SIP!')
     this.setState('reminder');
 
-    // 3. Show in-editor gutter animation
+    // 3. Show in-editor gutter animation for 3s
     this.decorationManager.showReminderAnimation();
 
-    // 4. Show bottom-right notification toast
+    // 4. Show bottom-right notification toast with "Drinking" button
     vscode.window
       .showInformationMessage(
         '💧 Sip & Ship: Hydration Check! Time to take a sip of water.',
-        'I Drank Water! (OK)',
+        'Drinking',
         'Snooze 10m'
       )
       .then((selection) => {
-        if (selection === 'I Drank Water! (OK)') {
-          const stats = this.storage.recordDrink();
-
-          // Set state to 'celebrate' (switches status bar GIF to drinking.gif)
-          this.setState('celebrate');
-          this.decorationManager.showCelebrationAnimation();
-
-          if (stats.todayCount === stats.dailyGoal) {
-            vscode.window.showInformationMessage(
-              `🎉 Daily Goal Reached! You've drank ${stats.dailyGoal} glasses today. Fantastic job!`
-            );
-          } else {
-            vscode.window.showInformationMessage(
-              `✨ Nice! Glass recorded (+1). Today: ${stats.todayCount}/${stats.dailyGoal} glasses. Streak: ${stats.streakDays} days 🔥`
-            );
-          }
-
-          // Return back to idle (drinkbro.gif) after 6 seconds
-          this.stateResetTimeout = setTimeout(() => {
-            this.setState('idle');
-          }, 6000);
+        if (selection === 'Drinking') {
+          this.recordDrinkSuccess();
         } else if (selection === 'Snooze 10m') {
           this.setState('idle');
           this.scheduleNextReminder(10);
           vscode.window.showInformationMessage('⏰ Sip & Ship reminder snoozed for 10 minutes.');
-        } else {
-          // If dismissed without clicking, return to idle after 10 seconds
-          this.stateResetTimeout = setTimeout(() => {
-            this.setState('idle');
-          }, 10000);
         }
       });
   }
 
-  public recordManualDrink(): void {
+  public recordDrinkSuccess(): void {
     if (this.stateResetTimeout) {
       clearTimeout(this.stateResetTimeout);
     }
+
     const stats = this.storage.recordDrink();
+
+    // Set state to 'celebrate' (switches status bar GIF to drinking.gif)
     this.setState('celebrate');
     this.decorationManager.showCelebrationAnimation();
 
-    vscode.window.showInformationMessage(
-      `✨ Glass recorded (+1)! Today: ${stats.todayCount}/${stats.dailyGoal} glasses. Streak: ${stats.streakDays} days 🔥`
-    );
+    if (stats.todayCount === stats.dailyGoal) {
+      vscode.window.showInformationMessage(
+        `🎉 Daily Goal Reached! You've drank ${stats.dailyGoal} glasses today. Fantastic job!`
+      );
+    } else {
+      vscode.window.showInformationMessage(
+        `✨ Nice! Glass recorded (+1). Today: ${stats.todayCount}/${stats.dailyGoal} glasses. Streak: ${stats.streakDays} days 🔥`
+      );
+    }
 
+    // Reset the 30-minute interval fresh from this sip
+    this.scheduleNextReminder();
+
+    // Return back to idle (drinkbro.gif) after 6 seconds
     this.stateResetTimeout = setTimeout(() => {
       this.setState('idle');
     }, 6000);

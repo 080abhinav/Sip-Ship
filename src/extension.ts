@@ -40,10 +40,10 @@ export function activate(context: vscode.ExtensionContext) {
       currentGifUri = drinkBroUri;
     } else if (state === 'reminder') {
       statusText = `🌊 TIME TO SIP! | ${stats.todayCount}/${stats.dailyGoal} 💧`;
-      titleHeader = '### 🌊 Hydration Time! Take a Sip';
+      titleHeader = '### 🌊 Time to Sip! (Click to log)';
       currentGifUri = splashUri;
     } else if (state === 'celebrate') {
-      statusText = `✨ Sipped! (+1) | ${stats.todayCount}/${stats.dailyGoal} 💧`;
+      statusText = `✨ Drinking! (+1) | ${stats.todayCount}/${stats.dailyGoal} 💧`;
       titleHeader = '### 🎉 Nice Job! Sipped!';
       currentGifUri = drinkingUri;
     }
@@ -59,7 +59,7 @@ export function activate(context: vscode.ExtensionContext) {
       `- 💧 **Today's Glasses**: **${stats.todayCount} / ${stats.dailyGoal}** (${percentage}%)\n` +
       `- 🔥 **Daily Streak**: **${stats.streakDays} days**\n` +
       `- 🌟 **Total Drank**: **${stats.totalGlasses} glasses**\n\n` +
-      `*Click to log a sip or configure settings.*`
+      `*Click to log "Drinking" or change settings.*`
     );
 
     tooltip.isTrusted = true;
@@ -163,14 +163,14 @@ export function activate(context: vscode.ExtensionContext) {
 
     const items = [
       {
+        label: '$(check) Drinking (Log 1 Glass & Reset Timer)',
+        description: 'Record a sip right now and restart the countdown',
+        action: 'logDrink',
+      },
+      {
         label: '$(beaker) Trigger Reminder Now (Test)',
         description: 'Test the reminder chime & GIF sequence',
         action: 'drinkNow',
-      },
-      {
-        label: '$(check) Log 1 Glass of Water Now',
-        description: 'Quickly record a sip without waiting for reminder',
-        action: 'logDrink',
       },
       {
         label: isPaused ? '$(play) Resume Reminders' : '$(debug-pause) Pause Reminders',
@@ -200,11 +200,11 @@ export function activate(context: vscode.ExtensionContext) {
 
     if (chosen) {
       switch (chosen.action) {
+        case 'logDrink':
+          reminderManager.recordDrinkSuccess();
+          break;
         case 'drinkNow':
           reminderManager.triggerReminder();
-          break;
-        case 'logDrink':
-          reminderManager.recordManualDrink();
           break;
         case 'toggleTimer':
           vscode.commands.executeCommand('sipAndShip.toggleTimer');
