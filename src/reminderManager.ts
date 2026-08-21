@@ -150,15 +150,9 @@ export class ReminderManager {
     this.setState('celebrate');
     this.decorationManager.showCelebrationAnimation();
 
-    if (stats.todayCount === stats.dailyGoal) {
-      vscode.window.showInformationMessage(
-        `🎉 Daily Goal Reached! You've drank ${stats.dailyGoal} glasses today. Fantastic job!`
-      );
-    } else {
-      vscode.window.showInformationMessage(
-        `✨ Nice! Glass recorded (+1). Today: ${stats.todayCount}/${stats.dailyGoal} glasses. Streak: ${stats.streakDays} days 🔥`
-      );
-    }
+    vscode.window.showInformationMessage(
+      `✨ Nice! Glass recorded (+1). Today: ${stats.todayCount} glasses. Streak: ${stats.streakDays} days 🔥`
+    );
 
     // Reset the 30-minute interval fresh from this sip
     this.scheduleNextReminder();

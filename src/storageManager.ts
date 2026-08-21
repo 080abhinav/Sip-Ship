@@ -2,7 +2,6 @@ import * as vscode from 'vscode';
 
 export interface HydrationStats {
   todayCount: number;
-  dailyGoal: number;
   streakDays: number;
   totalGlasses: number;
   lastDrinkTime: number | null;
@@ -90,12 +89,8 @@ export class StorageManager {
     this.globalState.update(this.KEY_TOTAL_GLASSES, newTotal);
     this.globalState.update(this.KEY_LAST_DRINK_TIME, now);
 
-    const config = vscode.workspace.getConfiguration('sipAndShip');
-    const dailyGoal = config.get<number>('dailyGoal', 8);
-
     return {
       todayCount: newCount,
-      dailyGoal,
       streakDays: this.getStreakDays(),
       totalGlasses: newTotal,
       lastDrinkTime: now,
@@ -107,12 +102,8 @@ export class StorageManager {
   }
 
   public getStats(): HydrationStats {
-    const config = vscode.workspace.getConfiguration('sipAndShip');
-    const dailyGoal = config.get<number>('dailyGoal', 8);
-
     return {
       todayCount: this.getTodayCount(),
-      dailyGoal,
       streakDays: this.getStreakDays(),
       totalGlasses: this.getTotalGlasses(),
       lastDrinkTime: this.getLastDrinkTime(),

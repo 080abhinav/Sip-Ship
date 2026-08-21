@@ -56,13 +56,6 @@
           "type": "boolean",
           "default": true,
           "description": "Play a subtle bubble chime when reminder notification appears."
-        },
-        "sipAndShip.dailyGoal": {
-          "type": "integer",
-          "default": 8,
-          "minimum": 1,
-          "maximum": 20,
-          "description": "Your daily hydration goal in glasses of water."
         }
       }
     }

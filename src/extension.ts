@@ -32,31 +32,30 @@ export function activate(context: vscode.ExtensionContext) {
 
     let currentGifUri = drinkBroUri;
     let titleHeader = '### 💧 Sip & Ship';
-    let statusText = `💧 ${remainingMins}m | ${stats.todayCount}/${stats.dailyGoal}`;
+    let statusText = `⏱️ ${remainingMins}m | ${stats.todayCount} 🥛`;
 
     if (isPaused) {
-      statusText = `$(debug-pause) Sip: Paused (${stats.todayCount}/${stats.dailyGoal} 💧)`;
+      statusText = `$(debug-pause) Sip: Paused (${stats.todayCount} 🥛)`;
       titleHeader = '### 💧 Sip & Ship (Paused)';
       currentGifUri = drinkBroUri;
     } else if (state === 'reminder') {
-      statusText = `🌊 TIME TO SIP! | ${stats.todayCount}/${stats.dailyGoal} 💧`;
+      statusText = `🌊 TIME TO SIP! | ${stats.todayCount} 🥛`;
       titleHeader = '### 🌊 Time to Sip! (Click to log)';
       currentGifUri = splashUri;
     } else if (state === 'celebrate') {
-      statusText = `✨ Drinking! (+1) | ${stats.todayCount}/${stats.dailyGoal} 💧`;
+      statusText = `✨ Drinking! (+1) | ${stats.todayCount} 🥛`;
       titleHeader = '### 🎉 Nice Job! Sipped!';
       currentGifUri = drinkingUri;
     }
 
     statusBarItem.text = statusText;
 
-    const percentage = Math.round((stats.todayCount / stats.dailyGoal) * 100);
     const tooltip = new vscode.MarkdownString(
       `${titleHeader}\n\n` +
       `![Water Buddy](${currentGifUri}|width=130)\n\n` +
       `---\n\n` +
       `- ⏱️ **Next Reminder**: ${isPaused ? 'Paused' : `in ${remainingMins} min`}\n` +
-      `- 💧 **Today's Glasses**: **${stats.todayCount} / ${stats.dailyGoal}** (${percentage}%)\n` +
+      `- 🥛 **Today's Sips**: **${stats.todayCount} glasses**\n` +
       `- 🔥 **Daily Streak**: **${stats.streakDays} days**\n` +
       `- 🌟 **Total Drank**: **${stats.totalGlasses} glasses**\n\n` +
       `*Click to log "Drinking" or change settings.*`
@@ -134,13 +133,12 @@ export function activate(context: vscode.ExtensionContext) {
 
   const showStatsCmd = vscode.commands.registerCommand('sipAndShip.showStats', () => {
     const stats = storageManager.getStats();
-    const percentage = Math.min(100, Math.round((stats.todayCount / stats.dailyGoal) * 100));
     const lastTimeStr = stats.lastDrinkTime
       ? new Date(stats.lastDrinkTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       : 'None yet today';
 
     vscode.window.showInformationMessage(
-      `💧 Sip & Ship Stats:\nToday: ${stats.todayCount}/${stats.dailyGoal} glasses (${percentage}%)\n🔥 Streak: ${stats.streakDays} days\n🌟 Total: ${stats.totalGlasses} glasses\n🕒 Last Sip: ${lastTimeStr}`
+      `💧 Sip & Ship Stats:\nToday: ${stats.todayCount} glasses\n🔥 Streak: ${stats.streakDays} days\n🌟 Total: ${stats.totalGlasses} glasses\n🕒 Last Sip: ${lastTimeStr}`
     );
   });
 
@@ -184,7 +182,7 @@ export function activate(context: vscode.ExtensionContext) {
       },
       {
         label: '$(graph) View Hydration Stats',
-        description: `Today: ${stats.todayCount}/${stats.dailyGoal} | Streak: ${stats.streakDays} days`,
+        description: `Today: ${stats.todayCount} glasses | Streak: ${stats.streakDays} days`,
         action: 'showStats',
       },
       {
