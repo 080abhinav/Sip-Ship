@@ -3,13 +3,27 @@
   "displayName": "Sip & Ship 💧",
   "description": "A cute, simple water reminder notification extension for developers with streak tracking.",
   "version": "1.0.0",
-  "publisher": "sip-and-ship",
+  "publisher": "080abhinav",
+  "author": "Abhinav Singh",
   "engines": {
     "vscode": "^1.80.0"
   },
   "categories": [
     "Other"
   ],
+  "keywords": [
+    "water",
+    "hydration",
+    "reminder",
+    "health",
+    "wellness",
+    "timer"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/080abhinav/Sip-Ship"
+  },
   "icon": "media/logo.png",
   "main": "./out/extension.js",
   "activationEvents": [
@@ -69,6 +83,7 @@
   "devDependencies": {
     "@types/node": "^20.11.0",
     "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.9.2",
     "typescript": "^5.3.3"
   }
 }
