@@ -10,7 +10,7 @@
   "categories": [
     "Other"
   ],
-  "icon": "media/icon.svg",
+  "icon": "media/logo.png",
   "main": "./out/extension.js",
   "activationEvents": [
     "onStartupFinished"

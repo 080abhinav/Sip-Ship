@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="media/logo.png" alt="Sip & Ship Logo" width="160" />
+
 > **"Sip your water, Ship your code!"**  
 > An adorable, zero-distraction hydration companion for developers that keeps you healthy while staying 100% focused on your code.
 
@@ -229,13 +231,13 @@ WaterBuddy/
 │   ├── launch.json                   # F5 Extension debugging config
 │   └── tasks.json                    # TypeScript build tasks
 ├── media/
+│   ├── logo.png                      # Official extension branding avatar
 │   ├── drinkBro.png                  # Screenshot: Idle countdown mode
 │   ├── timeToSip.png                 # Screenshot: Active reminder popup
 │   ├── drinking.png                  # Screenshot: Celebration state
 │   ├── drinkbro.gif                  # Idle countdown animation
 │   ├── splash.gif                    # Active reminder animation
 │   ├── drinking.gif                  # Celebration sip animation
-│   ├── icon.svg                      # Extension logo (VS Code Marketplace icon)
 │   └── mixkit-liquid-bubble-3000.wav # Gentle bubble sound effect
 ├── src/
 │   ├── editorDecorationManager.ts    # In-editor line margin animation engine
