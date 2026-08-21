@@ -1,58 +1,287 @@
 # Sip & Ship 💧
 
-> **Sip your water, Ship your code!**  
-> A lightweight, adorable VS Code / Antigravity hydration reminder extension for developers that plays smooth animations, subtle bubble sounds, and tracks your daily drinking streak.
+<div align="center">
+
+> **"Sip your water, Ship your code!"**  
+> An adorable, zero-distraction hydration companion for developers that keeps you healthy while staying 100% focused on your code.
+
+[![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.80.0-007ACC.svg?logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/)
+[![Antigravity](https://img.shields.io/badge/Antigravity-Compatible-06B6D4.svg)](https://antigravity.google/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
+[![Zero Distraction](https://img.shields.io/badge/Focus-Zero%20Tab%20Switches-f59e0b.svg)](#)
+
+</div>
 
 ---
 
-## ✨ Features
+## 📖 Table of Contents
 
-- ⏱️ **Configurable Hydration Intervals**: Set reminders every 15, 20, 30, 45, or 60 minutes (or enter any custom minute value).
-- 🎬 **Cute GIF Animation Sequence (4s Total)**:
-  - **Phase 1 (1s)**: Cheerful character appears (`drinkbro.gif`) alongside a gentle bubble chime sound (`mixkit-liquid-bubble-3000.wav`).
-  - **Phase 2 (2s)**: Transitions into a refreshing splash animation (`splash.gif`) with an interactive **"I Drank Water! (OK)"** button & progress indicator.
-  - **Phase 3 (1s)**: Clicking **"OK"** triggers celebratory drinking animation (`drinking.gif`), logs +1 glass to your daily intake, and updates your streak!
-  - **Auto-Dismiss**: If you're in deep flow and don't click, it automatically fades away in 3 seconds without lingering.
-- 🧘 **Zero Flow Interruption (`preserveFocus`)**: The reminder never steals keyboard focus from your editor tab—your typing rhythm stays 100% uninterrupted.
-- 📊 **Status Bar Companion**: Displays remaining time and daily intake directly in your status bar (`💧 25m | 3/8`).
-- 🔥 **Daily Streaks & Goals**: Tracks consecutive days of hydration and celebrates when you hit your daily 8-glass goal.
-
----
-
-## 🚀 Quick Start & Commands
-
-Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type:
-
-- `Sip & Ship: Take a Sip Now` — Instantly triggers a hydration reminder.
-- `Sip & Ship: Pause / Resume Reminders` — Temporarily pauses or resumes countdown.
-- `Sip & Ship: Change Reminder Interval` — Quickly switch between 15m, 30m, 45m, 60m, or custom duration.
-- `Sip & Ship: View Hydration Stats & Streaks` — Displays today's glasses, percentage of goal, and streak.
-- `Sip & Ship: Reset Today's Water Count` — Resets today's counter.
+- [💡 Overview & Philosophy](#-overview--philosophy)
+- [📸 Visual Showcase & Screenshots](#-visual-showcase--screenshots)
+- [✨ Key Features](#-key-features)
+- [🎬 Dynamic 3-GIF Visual Workflow](#-dynamic-3-gif-visual-workflow)
+- [📐 Technical Architecture & Flowcharts](#-technical-architecture--flowcharts)
+- [🚀 User Guide & How to Use](#-user-guide--how-to-use)
+- [⌨️ Command Palette Reference](#️-command-palette-reference)
+- [⚙️ Configuration & Settings](#️-configuration--settings)
+- [🎨 Media Assets & Credits](#-media-assets--credits)
+- [📁 Project Structure](#-project-structure)
+- [🛠️ Development & Building](#️-development--building)
 
 ---
 
-## ⚙️ Settings
+## 💡 Overview & Philosophy
 
-Customize behavior in VS Code `Settings` (`Ctrl+,`) under **Sip & Ship**:
+Developers frequently experience deep coding flow states, often going hours without drinking water. Most reminder tools either open jarring popups that steal keyboard focus or require complex setups.
 
-| Setting | Default | Description |
+**Sip & Ship** was engineered around three strict principles:
+1. **Zero Flow Interruption**: No editor tabs open or switch. Your cursor stays on your active code line, allowing you to keep typing uninterrupted.
+2. **Delightful Visuals**: Dynamic animations with a cute companion that responds to your hydration milestones.
+3. **Auditory & Status Awareness**: A subtle, crisp bubble chime paired with an active status bar indicator so you always know your hydration progress at a glance.
+
+---
+
+## 📸 Visual Showcase & Screenshots
+
+| 1. Idle Countdown Mode | 2. Time to Sip! (Reminder Popup) | 3. Drinking (Celebration Mode) |
+|:---:|:---:|:---:|
+| ![Idle Countdown](media/drinkBro.png) | ![Time to Sip](media/timeToSip.png) | ![Drinking Celebration](media/drinking.png) |
+| *Status Bar countdown & idle hover card (`drinkbro.gif`)* | *Active reminder & notification popup (`splash.gif`)* | *Celebration & glass count update (`drinking.gif`)* |
+
+---
+
+## ✨ Key Features
+
+- ⏱️ **Configurable Hydration Intervals**: Set reminders every 15, 20, 30, 45, or 60 minutes (or enter any custom minute duration).
+- 🫧 **Instant Zero-Latency Bubble Sound**: Plays a gentle, satisfying bubble chime (`mixkit-liquid-bubble-3000.wav`) the millisecond a reminder triggers.
+- 📝 **In-Editor Line Companion**: A cute animated character peeks right beside the code line you are typing on for 3 seconds, then gracefully disappears.
+- 💬 **Actionable Notification Popups**: Features direct `[ Drinking ]` and `[ Snooze 10m ]` action buttons.
+- 📊 **Status Bar & Rich Hover Card**: Real-time tracker (`⏱️ 30m | 3 🥛`) with an interactive Markdown hover card showcasing animations and stats.
+- 🔥 **Daily Streak Tracker**: Automatically calculates consecutive days of logging water intake with midnight auto-resets.
+- 🌟 **Open-Ended Sips Tracking**: No artificial glass limits—track your actual daily and lifetime water intake.
+
+---
+
+## 🎬 Dynamic 3-GIF Visual Workflow
+
+The companion dynamically shifts between three dedicated visual states:
+
+1. **Idle State (`drinkbro.gif`)**:
+   - Companion rests peacefully while counting down: `⏱️ 28m | 3 🥛`.
+2. **Active Reminder State (`splash.gif`)**:
+   - The bubble sound plays 🫧.
+   - Status bar updates to: `🌊 TIME TO SIP! | 3 🥛`.
+   - In-editor line margin shows `splash.gif` with `🌊 Sip your water & keep shipping! 💧`.
+   - Notification toast pops up: `[ Drinking ]` and `[ Snooze 10m ]`.
+3. **Celebration State (`drinking.gif`)**:
+   - Clicking **`Drinking`** records **+1 glass**, logs your streak, and displays celebratory status: `✨ Drinking! (+1) | 4 🥛`.
+   - Resets the countdown timer fresh from that moment.
+
+---
+
+## 📐 Technical Architecture & Flowcharts
+
+### 1. Workflow & State Flowchart
+
+```mermaid
+flowchart TD
+    A["⏱️ Timer Countdown (e.g., 30m)"] --> B{"Reminder Due?"}
+    B -- "Yes" --> C["🔔 Trigger Reminder"]
+    
+    C --> C1["🫧 Play Bubble Sound"]
+    C --> C2["📝 Show In-Editor Line Animation (3s)"]
+    C --> C3["💬 Pop Up Notification: [Drinking] / [Snooze 10m]"]
+    C --> C4["🌊 Update Status Bar: TIME TO SIP!"]
+    
+    C3 --> D{"User Action"}
+    
+    D -- "Clicks 'Drinking'" --> E["🎉 Celebrate & Log Sip"]
+    E --> E1["✨ Show drinking.gif Animation (6s)"]
+    E --> E2["📈 Today's Count & Lifetime Total +1"]
+    E --> E3["🔥 Update Daily Streak Count"]
+    E --> E4["🔄 Restart 30m Countdown Timer"]
+    E4 --> A
+
+    D -- "Clicks 'Snooze 10m'" --> F["⏰ Snooze for 10 Minutes"]
+    F --> A
+
+    D -- "No Click / Ignored" --> G["👀 Keep Status Bar as 'TIME TO SIP!'"]
+    G --> H["Background timer keeps counting for next interval"]
+    H --> A
+```
+
+### 2. Component Architecture
+
+```mermaid
+graph TD
+    ExtEntry["extension.ts Entrypoint"] --> RemManager["ReminderManager"]
+    ExtEntry --> StorageMgr["StorageManager"]
+    ExtEntry --> StatBar["Status Bar Item"]
+
+    RemManager --> SndPlayer["SoundPlayer (Native Audio)"]
+    RemManager --> DecManager["EditorDecorationManager (Line Animation)"]
+    RemManager --> StorageMgr
+    RemManager --> StatBar
+
+    DecManager --> ActiveEditor["Active Code Editor Line"]
+    SndPlayer --> OS_Audio["OS Audio Hardware"]
+    StorageMgr --> VSCode_GlobalState["VS Code Memento Storage"]
+```
+
+### 3. State Overview Table
+
+| State | Status Bar Indicator | Hover Tooltip GIF | In-Editor Line Display | Trigger / Action |
+|---|---|---|---|---|
+| **Idle** | `⏱️ 30m \| 3 🥛` | `drinkbro.gif` | *Hidden* | Regular countdown ticking every 30s |
+| **Reminder** | `🌊 TIME TO SIP! \| 3 🥛` | `splash.gif` | `splash.gif` (3s) | Timer hits 0 or `Take a Sip Now` |
+| **Celebration** | `✨ Drinking! (+1) \| 4 🥛` | `drinking.gif` | `drinking.gif` (1s) | User clicks `[ Drinking ]` button |
+| **Paused** | `$(debug-pause) Sip: Paused (3 🥛)` | `drinkbro.gif` | *Hidden* | User selects `Pause Reminders` |
+
+---
+
+## 🚀 User Guide & How to Use
+
+### 1. Daily Workflow
+
+1. **Working & Coding**:
+   - As you code, glance at the bottom-right status bar to see your next reminder: `⏱️ 25m | 2 🥛`.
+2. **When it's Time to Drink**:
+   - A bubble sound chime will play 🫧.
+   - The status bar will pulse to `🌊 TIME TO SIP! | 2 🥛`.
+   - A 3-second animated buddy appears beside the line of code you are typing on.
+   - A notification appears in the bottom right with `[ Drinking ]`.
+3. **Logging Your Water**:
+   - Click **`Drinking`** directly in the notification, or click the status bar item to log your glass.
+   - Watch the character celebrate with `drinking.gif` as your count increments (`3 🥛`)!
+
+### 2. Status Bar Features
+
+- **Hovering**: Hover your mouse over `⏱️ 30m | 3 🥛` to open the rich companion card showing:
+  - Animated GIF of current state
+  - Time remaining until next reminder
+  - Today's glasses logged
+  - Current daily streak
+  - Total lifetime glasses
+- **Clicking**: Clicking the status bar opens the **Quick Action Menu**:
+  - `Drinking (Log 1 Glass & Reset Timer)`
+  - `Take a Sip Now` (Immediate reminder trigger)
+  - `Pause / Resume Reminders`
+  - `Change Reminder Interval`
+  - `View Hydration Stats`
+  - `Reset Today's Count`
+
+---
+
+## ⌨️ Command Palette Reference
+
+Open the Command Palette (<kbd>Ctrl+Shift+P</kbd> on Windows/Linux or <kbd>Cmd+Shift+P</kbd> on macOS) to access all commands:
+
+| Command | Title | Description |
 |---|---|---|
-| `sipAndShip.intervalMinutes` | `30` | Interval between reminders in minutes. |
-| `sipAndShip.soundEnabled` | `true` | Play bubble chime sound when reminder pops up. |
-| `sipAndShip.soundVolume` | `0.5` | Volume for reminder chime (0.0 to 1.0). |
-| `sipAndShip.dailyGoal` | `8` | Target number of water glasses per day. |
+| `sipAndShip.drinkNow` | `Sip & Ship: Take a Sip Now` | Triggers the reminder sound, notification, and animation immediately. |
+| `sipAndShip.toggleTimer` | `Sip & Ship: Pause / Resume Reminders` | Pauses or resumes the active countdown timer. |
+| `sipAndShip.changeInterval` | `Sip & Ship: Change Reminder Interval` | Opens an interval picker (15m, 20m, 30m, 45m, 60m, or Custom). |
+| `sipAndShip.showStats` | `Sip & Ship: View Hydration Stats & Streaks` | Shows a summary popup of today's intake, streaks, and lifetime sips. |
+| `sipAndShip.resetDailyCount` | `Sip & Ship: Reset Today's Water Count` | Resets today's glass counter back to 0 (with confirmation). |
+
+---
+
+## ⚙️ Configuration & Settings
+
+Configure Sip & Ship via VS Code Settings (<kbd>Ctrl+,</kbd> / <kbd>Cmd+,</kbd>) by searching for **Sip & Ship**, or add these keys to your `settings.json`:
+
+```json
+{
+  // Interval between hydration reminder notifications (in minutes)
+  "sipAndShip.intervalMinutes": 30,
+
+  // Play a subtle bubble chime when reminder appears
+  "sipAndShip.soundEnabled": true
+}
+```
+
+| Setting Key | Type | Default | Description |
+|---|---|---|---|
+| `sipAndShip.intervalMinutes` | `integer` | `30` | Number of minutes between reminders (min: `1`, max: `240`). |
+| `sipAndShip.soundEnabled` | `boolean` | `true` | Enables or disables the bubble audio chime. |
+
+---
+
+## 🎨 Media Assets & Credits
+
+All media assets used in this extension are credited to their respective creators:
+
+| Asset | Source / Link | Purpose |
+|---|---|---|
+| **Drink Bro** (`drinkbro.gif`) | [Tenor - Drink Bro](https://tenor.com/nkXLBdFudpX.gif) | Idle countdown state |
+| **Splash** (`splash.gif`) | [Tenor - Splash Water](https://tenor.com/pVRR14UnIa1.gif) | Active reminder trigger |
+| **Drinking** (`drinking.gif`) | [Tenor - Drinking Water](https://tenor.com/kKgrsYIfZac.gif) | Celebration on logging sip |
+| **Bubble Chime** (`mixkit-liquid-bubble-3000.wav`) | [Mixkit - Liquid Bubble](https://mixkit.co/free-sound-effects/water/) | Non-intrusive audio reminder |
+
+---
+
+## 📁 Project Structure
+
+```text
+WaterBuddy/
+├── .vscode/
+│   ├── launch.json                   # F5 Extension debugging config
+│   └── tasks.json                    # TypeScript build tasks
+├── media/
+│   ├── drinkBro.png                  # Screenshot: Idle countdown mode
+│   ├── timeToSip.png                 # Screenshot: Active reminder popup
+│   ├── drinking.png                  # Screenshot: Celebration state
+│   ├── drinkbro.gif                  # Idle countdown animation
+│   ├── splash.gif                    # Active reminder animation
+│   ├── drinking.gif                  # Celebration sip animation
+│   ├── icon.svg                      # Extension logo (VS Code Marketplace icon)
+│   └── mixkit-liquid-bubble-3000.wav # Gentle bubble sound effect
+├── src/
+│   ├── editorDecorationManager.ts    # In-editor line margin animation engine
+│   ├── extension.ts                  # Extension activation, status bar, and command bindings
+│   ├── reminderManager.ts            # Timer scheduler, state manager, and notifications
+│   ├── soundPlayer.ts                # Cross-platform non-blocking native audio player
+│   └── storageManager.ts             # Persistent Memento storage, streaks, and date tracking
+├── package.json                      # Extension manifest and contributions
+├── tsconfig.json                     # TypeScript compiler configuration
+└── README.md                         # Project documentation
+```
 
 ---
 
 ## 🛠️ Development & Building
 
+### Prerequisites
+- Node.js (v18.0.0 or higher)
+- npm (v9.0.0 or higher)
+- VS Code or Antigravity IDE
+
+### Setup & Compilation
+
 ```bash
-# Install dependencies
+# 1. Clone or navigate to the project directory
+cd WaterBuddy
+
+# 2. Install dependencies
 npm install
 
-# Compile TypeScript
+# 3. Compile TypeScript
 npm run compile
 
-# Run in watch mode during development
+# 4. (Optional) Run compilation in watch mode during development
 npm run watch
 ```
+
+### Running & Debugging
+1. Open the project in VS Code or Antigravity.
+2. Press <kbd>F5</kbd> to launch the **Extension Development Host**.
+3. In the new window, open any workspace and enjoy hydrating while you code!
+
+---
+
+<div align="center">
+
+Made with 💧 for developers everywhere. **Stay hydrated and keep shipping!**
+
+</div>
