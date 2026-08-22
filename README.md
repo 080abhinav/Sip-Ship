@@ -1,4 +1,4 @@
-# Sip & Ship
+# Sip & Ship 💧
 
 <div align="center">
 
