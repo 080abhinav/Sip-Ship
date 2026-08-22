@@ -40,7 +40,7 @@ export function activate(context: vscode.ExtensionContext) {
       currentGifUri = drinkBroUri;
     } else if (state === 'reminder') {
       statusText = `🌊 TIME TO SIP! | ${stats.todayCount} 🥛`;
-      titleHeader = '### 🌊 Time to Sip! (Click to log)';
+      titleHeader = '### 🌊 Time to Sip! (Click Drinking)';
       currentGifUri = splashUri;
     } else if (state === 'celebrate') {
       statusText = `✨ Drinking! (+1) | ${stats.todayCount} 🥛`;
@@ -58,7 +58,8 @@ export function activate(context: vscode.ExtensionContext) {
       `- 🥛 **Today's Sips**: **${stats.todayCount} glasses**\n` +
       `- 🔥 **Daily Streak**: **${stats.streakDays} days**\n` +
       `- 🌟 **Total Drank**: **${stats.totalGlasses} glasses**\n\n` +
-      `*Click to log "Drinking" or change settings.*`
+      `---\n\n` +
+      `[🥛 **Drinking (Log Glass)**](command:sipAndShip.logDirectDrink "Click to record 1 glass of water and reset countdown") &nbsp;&nbsp;|&nbsp;&nbsp; [⚙️ **Menu**](command:sipAndShip.showMenu "Open Quick Action Menu")`
     );
 
     tooltip.isTrusted = true;
@@ -72,6 +73,10 @@ export function activate(context: vscode.ExtensionContext) {
   updateStatusBar();
 
   // Register Commands
+  const logDirectDrinkCmd = vscode.commands.registerCommand('sipAndShip.logDirectDrink', () => {
+    reminderManager.recordDrinkSuccess();
+  });
+
   const drinkNowCmd = vscode.commands.registerCommand('sipAndShip.drinkNow', () => {
     reminderManager.triggerReminder();
   });
@@ -249,6 +254,7 @@ export function activate(context: vscode.ExtensionContext) {
   });
 
   context.subscriptions.push(
+    logDirectDrinkCmd,
     drinkNowCmd,
     toggleTimerCmd,
     toggleInEditorAnimationCmd,

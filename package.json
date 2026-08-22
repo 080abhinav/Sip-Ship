@@ -32,6 +32,11 @@
   "contributes": {
     "commands": [
       {
+        "command": "sipAndShip.logDirectDrink",
+        "title": "Sip & Ship: Drinking (Log 1 Glass)",
+        "icon": "$(check)"
+      },
+      {
         "command": "sipAndShip.drinkNow",
         "title": "Sip & Ship: Take a Sip Now",
         "icon": "$(beaker)"
