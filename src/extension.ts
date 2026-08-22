@@ -65,6 +65,7 @@ export function activate(context: vscode.ExtensionContext) {
     tooltip.isTrusted = true;
     tooltip.supportHtml = true;
     statusBarItem.tooltip = tooltip;
+    statusBarItem.hide();
     statusBarItem.show();
   };
 
