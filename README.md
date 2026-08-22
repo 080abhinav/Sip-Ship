@@ -20,7 +20,7 @@
 ## 📖 Table of Contents
 
 - [💡 Overview & Philosophy](#-overview--philosophy)
-- [📸 Visual Showcase & Screenshots](#-visual-showcase--screenshots)
+- [📸 Visual Showcase & UI Previews](#-visual-showcase--ui-previews)
 - [✨ Key Features](#-key-features)
 - [🎬 Dynamic 3-GIF Visual Workflow](#-dynamic-3-gif-visual-workflow)
 - [📐 Technical Architecture & Flowcharts](#-technical-architecture--flowcharts)
@@ -44,12 +44,33 @@ Developers frequently experience deep coding flow states, often going hours with
 
 ---
 
-## 📸 Visual Showcase & Screenshots
+## 📸 Visual Showcase & UI Previews
 
-| 1. Idle Countdown Mode | 2. Time to Sip! (Reminder Popup) | 3. Drinking (Celebration Mode) |
-|:---:|:---:|:---:|
-| ![Idle Countdown](media/drinkBro.png) | ![Time to Sip](media/timeToSip.png) | ![Drinking Celebration](media/drinking.png) |
-| *Status Bar countdown & idle hover card (`drinkbro.gif`)* | *Active reminder & notification popup (`splash.gif`)* | *Celebration & glass count update (`drinking.gif`)* |
+### 1. 📝 In-Editor Line Animation *(Zero Distraction)*
+When the reminder triggers, an animated buddy (`splash.gif`) appears **directly at the end of the line you are typing on** with a glowing reminder badge, then cleanly disappears after 3.5 seconds without interrupting your typing! *(Can be toggled on/off in settings)*
+
+![In-Editor Line Animation](media/in-editor.png)
+
+---
+
+### 2. 🔔 Active Reminder & Notification Toast
+A gentle bubble sound plays and a non-intrusive notification appears in the bottom right with direct **`[ Drinking ]`** and **`[ Snooze 10m ]`** action buttons:
+
+![Active Reminder Notification](media/timeToSip.png)
+
+---
+
+### 3. 📊 Interactive Status Bar Companion Card
+Hover over the status bar widget (`⏱️ 30m | 0 🥛`) anytime to check your real-time countdown, daily intake count, current daily streak, and total sips:
+
+![Status Bar Companion Card](media/drinkBro.png)
+
+---
+
+### 4. ✨ Drinking & Celebration Mode
+Clicking **`Drinking`** records **+1 glass**, logs your daily streak, and plays the celebration animation with your companion:
+
+![Drinking Celebration Mode](media/drinking.png)
 
 ---
 
@@ -57,11 +78,12 @@ Developers frequently experience deep coding flow states, often going hours with
 
 - ⏱️ **Configurable Hydration Intervals**: Set reminders every 15, 20, 30, 45, or 60 minutes (or enter any custom minute duration).
 - 🫧 **Instant Zero-Latency Bubble Sound**: Plays a gentle, satisfying bubble chime (`mixkit-liquid-bubble-3000.wav`) the millisecond a reminder triggers.
-- 📝 **In-Editor Line Companion**: A cute animated character peeks right beside the code line you are typing on for 3 seconds, then gracefully disappears.
+- 📝 **In-Editor Line Companion**: A cute animated character peeks right beside the code line you are typing on for 3 seconds, then gracefully disappears. *(Toggleable)*
 - 💬 **Actionable Notification Popups**: Features direct `[ Drinking ]` and `[ Snooze 10m ]` action buttons.
 - 📊 **Status Bar & Rich Hover Card**: Real-time tracker (`⏱️ 30m | 3 🥛`) with an interactive Markdown hover card showcasing animations and stats.
 - 🔥 **Daily Streak Tracker**: Automatically calculates consecutive days of logging water intake with midnight auto-resets.
 - 🌟 **Open-Ended Sips Tracking**: No artificial glass limits—track your actual daily and lifetime water intake.
+- 🎛️ **Full Customizability**: Toggle in-editor line animations, turn notification audio on/off, or customize timer intervals with one click.
 
 ---
 
@@ -92,14 +114,14 @@ flowchart TD
     B -- "Yes" --> C["🔔 Trigger Reminder"]
     
     C --> C1["🫧 Play Bubble Sound"]
-    C --> C2["📝 Show In-Editor Line Animation (3s)"]
+    C --> C2["📝 Show In-Editor Line Animation (3.5s)"]
     C --> C3["💬 Pop Up Notification: [Drinking] / [Snooze 10m]"]
     C --> C4["🌊 Update Status Bar: TIME TO SIP!"]
     
     C3 --> D{"User Action"}
     
     D -- "Clicks 'Drinking'" --> E["🎉 Celebrate & Log Sip"]
-    E --> E1["✨ Show drinking.gif Animation (6s)"]
+    E --> E1["✨ Show drinking.gif Celebration"]
     E --> E2["📈 Today's Count & Lifetime Total +1"]
     E --> E3["🔥 Update Daily Streak Count"]
     E --> E4["🔄 Restart 30m Countdown Timer"]
@@ -136,8 +158,8 @@ graph TD
 | State | Status Bar Indicator | Hover Tooltip GIF | In-Editor Line Display | Trigger / Action |
 |---|---|---|---|---|
 | **Idle** | `⏱️ 30m \| 3 🥛` | `drinkbro.gif` | *Hidden* | Regular countdown ticking every 30s |
-| **Reminder** | `🌊 TIME TO SIP! \| 3 🥛` | `splash.gif` | `splash.gif` (3s) | Timer hits 0 or `Take a Sip Now` |
-| **Celebration** | `✨ Drinking! (+1) \| 4 🥛` | `drinking.gif` | `drinking.gif` (1s) | User clicks `[ Drinking ]` button |
+| **Reminder** | `🌊 TIME TO SIP! \| 3 🥛` | `splash.gif` | `splash.gif` (3.5s) | Timer hits 0 or `Take a Sip Now` |
+| **Celebration** | `✨ Drinking! (+1) \| 4 🥛` | `drinking.gif` | `drinking.gif` (1.5s) | User clicks `[ Drinking ]` button |
 | **Paused** | `$(debug-pause) Sip: Paused (3 🥛)` | `drinkbro.gif` | *Hidden* | User selects `Pause Reminders` |
 
 ---
@@ -151,7 +173,7 @@ graph TD
 2. **When it's Time to Drink**:
    - A bubble sound chime will play 🫧.
    - The status bar will pulse to `🌊 TIME TO SIP! | 2 🥛`.
-   - A 3-second animated buddy appears beside the line of code you are typing on.
+   - A 3.5-second animated buddy appears beside the line of code you are typing on.
    - A notification appears in the bottom right with `[ Drinking ]`.
 3. **Logging Your Water**:
    - Click **`Drinking`** directly in the notification, or click the status bar item to log your glass.
@@ -168,6 +190,7 @@ graph TD
 - **Clicking**: Clicking the status bar opens the **Quick Action Menu**:
   - `Drinking (Log 1 Glass & Reset Timer)`
   - `Take a Sip Now` (Immediate reminder trigger)
+  - `Toggle In-Editor Line Animation` (Enable/disable line animations)
   - `Pause / Resume Reminders`
   - `Change Reminder Interval`
   - `View Hydration Stats`
@@ -183,6 +206,7 @@ Open the Command Palette (<kbd>Ctrl+Shift+P</kbd> on Windows/Linux or <kbd>Cmd+S
 |---|---|---|
 | `sipAndShip.drinkNow` | `Sip & Ship: Take a Sip Now` | Triggers the reminder sound, notification, and animation immediately. |
 | `sipAndShip.toggleTimer` | `Sip & Ship: Pause / Resume Reminders` | Pauses or resumes the active countdown timer. |
+| `sipAndShip.toggleInEditorAnimation` | `Sip & Ship: Toggle In-Editor Line Animation` | Toggles the animated GIF buddy on your active code line on/off. |
 | `sipAndShip.changeInterval` | `Sip & Ship: Change Reminder Interval` | Opens an interval picker (15m, 20m, 30m, 45m, 60m, or Custom). |
 | `sipAndShip.showStats` | `Sip & Ship: View Hydration Stats & Streaks` | Shows a summary popup of today's intake, streaks, and lifetime sips. |
 | `sipAndShip.resetDailyCount` | `Sip & Ship: Reset Today's Water Count` | Resets today's glass counter back to 0 (with confirmation). |
@@ -199,7 +223,10 @@ Configure Sip & Ship via VS Code Settings (<kbd>Ctrl+,</kbd> / <kbd>Cmd+,</kbd>)
   "sipAndShip.intervalMinutes": 30,
 
   // Play a subtle bubble chime when reminder appears
-  "sipAndShip.soundEnabled": true
+  "sipAndShip.soundEnabled": true,
+
+  // Show animated GIF badge on active code line when reminder triggers
+  "sipAndShip.inEditorAnimation": true
 }
 ```
 
@@ -207,6 +234,7 @@ Configure Sip & Ship via VS Code Settings (<kbd>Ctrl+,</kbd> / <kbd>Cmd+,</kbd>)
 |---|---|---|---|
 | `sipAndShip.intervalMinutes` | `integer` | `30` | Number of minutes between reminders (min: `1`, max: `240`). |
 | `sipAndShip.soundEnabled` | `boolean` | `true` | Enables or disables the bubble audio chime. |
+| `sipAndShip.inEditorAnimation` | `boolean` | `true` | Enables or disables the animated GIF buddy on your active code line. |
 
 ---
 
@@ -232,8 +260,9 @@ WaterBuddy/
 │   └── tasks.json                    # TypeScript build tasks
 ├── media/
 │   ├── logo.png                      # Official extension branding avatar
-│   ├── drinkBro.png                  # Screenshot: Idle countdown mode
-│   ├── timeToSip.png                 # Screenshot: Active reminder popup
+│   ├── in-editor.png                 # Screenshot: In-editor line animation
+│   ├── timeToSip.png                 # Screenshot: Active reminder notification
+│   ├── drinkBro.png                  # Screenshot: Idle status bar hover card
 │   ├── drinking.png                  # Screenshot: Celebration state
 │   ├── drinkbro.gif                  # Idle countdown animation
 │   ├── splash.gif                    # Active reminder animation

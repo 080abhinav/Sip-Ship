@@ -34,22 +34,25 @@ export class EditorDecorationManager {
     const currentLine = editor.selection.active.line;
     const lineRange = new vscode.Range(currentLine, 0, currentLine, editor.document.lineAt(currentLine).text.length);
 
-    // Phase 1 (0.0s - 1.0s): drinkbro.gif in gutter & inline badge
+    // Phase 1 (0.0s - 1.0s): drinkbro.gif inline badge & gutter icon
     const phase1Decoration = vscode.window.createTextEditorDecorationType({
       gutterIconPath: drinkBroUri,
       gutterIconSize: 'contain',
       after: {
-        contentText: '   💧 Hydration Check! Take a sip...',
+        contentIconPath: drinkBroUri,
+        contentText: '  💧 Hydration Check! Time to take a sip...',
         color: '#38bdf8',
         fontWeight: 'bold',
-        fontStyle: 'italic',
+        backgroundColor: 'rgba(6, 182, 212, 0.15)',
+        border: '1px solid rgba(56, 189, 248, 0.4)',
+        margin: '0 0 0 20px',
       },
     });
 
     this.activeDecorationTypes.push(phase1Decoration);
     editor.setDecorations(phase1Decoration, [lineRange]);
 
-    // Phase 2 (1.0s - 3.0s): splash.gif in gutter & inline badge
+    // Phase 2 (1.0s - 3.5s): splash.gif inline badge & gutter icon
     const t1 = setTimeout(() => {
       phase1Decoration.dispose();
 
@@ -57,9 +60,13 @@ export class EditorDecorationManager {
         gutterIconPath: splashUri,
         gutterIconSize: 'contain',
         after: {
-          contentText: '   🌊 Sip your water & keep shipping! 💧',
+          contentIconPath: splashUri,
+          contentText: '  🌊 TIME TO SIP WATER & KEEP SHIPPING! 💧',
           color: '#06b6d4',
           fontWeight: 'bold',
+          backgroundColor: 'rgba(6, 182, 212, 0.22)',
+          border: '1.5px solid rgba(6, 182, 212, 0.6)',
+          margin: '0 0 0 20px',
         },
       });
 
@@ -68,10 +75,10 @@ export class EditorDecorationManager {
         vscode.window.activeTextEditor.setDecorations(phase2Decoration, [lineRange]);
       }
 
-      // Auto-cleanup at 3.0s
+      // Auto-cleanup at 3.5s
       const t2 = setTimeout(() => {
         phase2Decoration.dispose();
-      }, 2000);
+      }, 2500);
 
       this.activeTimeouts.push(t2);
     }, 1000);
@@ -93,14 +100,18 @@ export class EditorDecorationManager {
     const currentLine = editor.selection.active.line;
     const lineRange = new vscode.Range(currentLine, 0, currentLine, editor.document.lineAt(currentLine).text.length);
 
-    // Phase 3 (1.0s): drinking.gif celebratory badge
+    // Phase 3: drinking.gif celebratory badge
     const celebrationDecoration = vscode.window.createTextEditorDecorationType({
       gutterIconPath: drinkingUri,
       gutterIconSize: 'contain',
       after: {
-        contentText: '   ✨ Awesome! +1 Glass Recorded! 🔥',
+        contentIconPath: drinkingUri,
+        contentText: '  ✨ Awesome! +1 Glass Recorded! 🔥',
         color: '#10b981',
         fontWeight: 'bold',
+        backgroundColor: 'rgba(16, 185, 129, 0.2)',
+        border: '1px solid rgba(16, 185, 129, 0.5)',
+        margin: '0 0 0 20px',
       },
     });
 
@@ -109,7 +120,7 @@ export class EditorDecorationManager {
 
     const t = setTimeout(() => {
       celebrationDecoration.dispose();
-    }, 1200);
+    }, 1500);
 
     this.activeTimeouts.push(t);
   }

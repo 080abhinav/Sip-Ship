@@ -47,6 +47,11 @@
         "icon": "$(gear)"
       },
       {
+        "command": "sipAndShip.toggleInEditorAnimation",
+        "title": "Sip & Ship: Toggle In-Editor Line Animation",
+        "icon": "$(eye)"
+      },
+      {
         "command": "sipAndShip.showStats",
         "title": "Sip & Ship: View Hydration Stats & Streaks",
         "icon": "$(graph)"
@@ -71,6 +76,11 @@
           "type": "boolean",
           "default": true,
           "description": "Play a subtle bubble chime when reminder notification appears."
+        },
+        "sipAndShip.inEditorAnimation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show animated GIF badge in your active code editor line when a hydration reminder triggers."
         }
       }
     }

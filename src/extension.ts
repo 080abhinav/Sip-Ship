@@ -86,6 +86,18 @@ export function activate(context: vscode.ExtensionContext) {
     updateStatusBar();
   });
 
+  const toggleInEditorAnimationCmd = vscode.commands.registerCommand('sipAndShip.toggleInEditorAnimation', async () => {
+    const config = vscode.workspace.getConfiguration('sipAndShip');
+    const current = config.get<boolean>('inEditorAnimation', true);
+    const updated = !current;
+    await config.update('inEditorAnimation', updated, vscode.ConfigurationTarget.Global);
+    if (updated) {
+      vscode.window.showInformationMessage('✨ Sip & Ship in-editor line animation enabled!');
+    } else {
+      vscode.window.showInformationMessage('🚫 Sip & Ship in-editor line animation disabled (Notifications only).');
+    }
+  });
+
   const changeIntervalCmd = vscode.commands.registerCommand('sipAndShip.changeInterval', async () => {
     const config = vscode.workspace.getConfiguration('sipAndShip');
     const currentInterval = config.get<number>('intervalMinutes', 30);
@@ -158,6 +170,7 @@ export function activate(context: vscode.ExtensionContext) {
   const showMenuCmd = vscode.commands.registerCommand('sipAndShip.showMenu', async () => {
     const stats = storageManager.getStats();
     const isPaused = reminderManager.isTimerPaused();
+    const inEditorEnabled = vscode.workspace.getConfiguration('sipAndShip').get<boolean>('inEditorAnimation', true);
 
     const items = [
       {
@@ -169,6 +182,11 @@ export function activate(context: vscode.ExtensionContext) {
         label: '$(beaker) Take a Sip Now',
         description: 'Trigger a hydration reminder immediately',
         action: 'drinkNow',
+      },
+      {
+        label: inEditorEnabled ? '$(eye) Disable In-Editor Line Animation' : '$(eye-closed) Enable In-Editor Line Animation',
+        description: inEditorEnabled ? 'Currently enabled: shows animated GIF on active code line' : 'Currently disabled: notifications only',
+        action: 'toggleInEditorAnimation',
       },
       {
         label: isPaused ? '$(play) Resume Reminders' : '$(debug-pause) Pause Reminders',
@@ -204,6 +222,9 @@ export function activate(context: vscode.ExtensionContext) {
         case 'drinkNow':
           reminderManager.triggerReminder();
           break;
+        case 'toggleInEditorAnimation':
+          vscode.commands.executeCommand('sipAndShip.toggleInEditorAnimation');
+          break;
         case 'toggleTimer':
           vscode.commands.executeCommand('sipAndShip.toggleTimer');
           break;
@@ -230,6 +251,7 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     drinkNowCmd,
     toggleTimerCmd,
+    toggleInEditorAnimationCmd,
     changeIntervalCmd,
     showStatsCmd,
     resetDailyCountCmd,

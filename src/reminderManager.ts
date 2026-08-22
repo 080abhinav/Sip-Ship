@@ -118,8 +118,12 @@ export class ReminderManager {
     // 2. Set state to 'reminder' (status bar shows splash.gif and 'TIME TO SIP!')
     this.setState('reminder');
 
-    // 3. Show in-editor gutter animation for 3s
-    this.decorationManager.showReminderAnimation();
+    // 3. Option 1: In-Editor Line Animation (if enabled in settings)
+    const config = vscode.workspace.getConfiguration('sipAndShip');
+    const inEditorEnabled = config.get<boolean>('inEditorAnimation', true);
+    if (inEditorEnabled) {
+      this.decorationManager.showReminderAnimation();
+    }
 
     // 4. Show bottom-right notification toast with "Drinking" button
     vscode.window
@@ -148,7 +152,12 @@ export class ReminderManager {
 
     // Set state to 'celebrate' (switches status bar GIF to drinking.gif)
     this.setState('celebrate');
-    this.decorationManager.showCelebrationAnimation();
+
+    const config = vscode.workspace.getConfiguration('sipAndShip');
+    const inEditorEnabled = config.get<boolean>('inEditorAnimation', true);
+    if (inEditorEnabled) {
+      this.decorationManager.showCelebrationAnimation();
+    }
 
     vscode.window.showInformationMessage(
       `✨ Nice! Glass recorded (+1). Today: ${stats.todayCount} glasses. Streak: ${stats.streakDays} days 🔥`
