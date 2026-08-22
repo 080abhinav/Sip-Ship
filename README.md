@@ -1,4 +1,4 @@
-# Sip & Ship 💧
+# Sip & Ship
 
 <div align="center">
 
@@ -187,6 +187,7 @@ graph TD
   - Today's glasses logged
   - Current daily streak
   - Total lifetime glasses
+  - **One-Click Action Buttons**: Click **`[🥛 Drinking (Log Glass)]`** right inside the hover card to log water instantly, or click **`[⚙️ Menu]`** to open settings!
 - **Clicking**: Clicking the status bar opens the **Quick Action Menu**:
   - `Drinking (Log 1 Glass & Reset Timer)`
   - `Take a Sip Now` (Immediate reminder trigger)
@@ -204,6 +205,7 @@ Open the Command Palette (<kbd>Ctrl+Shift+P</kbd> on Windows/Linux or <kbd>Cmd+S
 
 | Command | Title | Description |
 |---|---|---|
+| `sipAndShip.logDirectDrink` | `Sip & Ship: Drinking (Log 1 Glass)` | Instantly logs 1 glass of water, updates streak, and resets countdown. |
 | `sipAndShip.drinkNow` | `Sip & Ship: Take a Sip Now` | Triggers the reminder sound, notification, and animation immediately. |
 | `sipAndShip.toggleTimer` | `Sip & Ship: Pause / Resume Reminders` | Pauses or resumes the active countdown timer. |
 | `sipAndShip.toggleInEditorAnimation` | `Sip & Ship: Toggle In-Editor Line Animation` | Toggles the animated GIF buddy on your active code line on/off. |

@@ -1,8 +1,8 @@
 {
   "name": "sip-and-ship",
-  "displayName": "Sip & Ship 💧",
+  "displayName": "Sip & Ship",
   "description": "A cute, simple water reminder notification extension for developers with streak tracking.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publisher": "080abhinav",
   "author": "Abhinav Singh",
   "engines": {
