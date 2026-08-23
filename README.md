@@ -256,7 +256,7 @@ All media assets used in this extension are credited to their respective creator
 ## 📁 Project Structure
 
 ```text
-WaterBuddy/
+Sip-Ship/
 ├── .vscode/
 │   ├── launch.json                   # F5 Extension debugging config
 │   └── tasks.json                    # TypeScript build tasks
@@ -294,7 +294,7 @@ WaterBuddy/
 
 ```bash
 # 1. Clone or navigate to the project directory
-cd WaterBuddy
+cd Sip-Ship
 
 # 2. Install dependencies
 npm install
